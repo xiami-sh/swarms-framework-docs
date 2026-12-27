@@ -118,7 +118,7 @@ The agent includes a `ReflexionMemory` system that maintains both short-term and
 - **Short-term memory** keeps the 10 most recent `step()` results.
 - **Long-term memory** receives a step's result when its score is above 0.8 or it is the last iteration. It holds up to `memory_capacity` entries and drops the oldest first.
 - **Deduplication** skips a long-term entry when the words of its task and reflection have a Jaccard similarity above 0.8 with an existing entry.
-- **Retrieval** with `agent.memory.get_relevant_memories(task, limit=5)` ranks short-term and long-term entries by the words they share with the task.
+- **Retrieval** with `agent.memory.get_relevant_memories(task, limit=5)` returns up to `limit` entries from both stores, ranked by relevance. An entry must share at least one word with your task, either in its task text or in its reflection. If nothing matches, you get an empty list.
 
 `act()` adds the reflections from `relevant_memories` to the actor's prompt. Inside `run()`, refinement works from the previous iteration's evaluation and reflection rather than from retrieved memories.
 
